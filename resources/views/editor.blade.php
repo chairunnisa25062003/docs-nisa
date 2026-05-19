@@ -58,6 +58,16 @@ ClassicEditor
     .then(editor => {
 
         editorInstance = editor;
+        window.Echo.channel('document.{{ $document->id }}')
+    .listen('DocumentUpdated', (e) => {
+
+    if (editorInstance.getData() !== e.content) {
+
+        editorInstance.setData(e.content);
+
+    }
+
+});
 
         editor.model.document.on('change:data', () => {
 
